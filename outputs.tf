@@ -14,13 +14,29 @@ output "attestation_provider_lookup_name" {
   description = "Map of name values across all attestation_provider_lookup, keyed the same as var.attestation_provider_lookup"
   value       = { for k, v in data.azurerm_attestation_provider.attestation_provider_lookup : k => v.name if v.name != null && length(v.name) > 0 }
 }
+output "attestation_provider_lookup_open_enclave_policy_base64" {
+  description = "Map of open_enclave_policy_base64 values across all attestation_provider_lookup, keyed the same as var.attestation_provider_lookup"
+  value       = { for k, v in data.azurerm_attestation_provider.attestation_provider_lookup : k => v.open_enclave_policy_base64 if v.open_enclave_policy_base64 != null && length(v.open_enclave_policy_base64) > 0 }
+}
 output "attestation_provider_lookup_resource_group_name" {
   description = "Map of resource_group_name values across all attestation_provider_lookup, keyed the same as var.attestation_provider_lookup"
   value       = { for k, v in data.azurerm_attestation_provider.attestation_provider_lookup : k => v.resource_group_name if v.resource_group_name != null && length(v.resource_group_name) > 0 }
 }
+output "attestation_provider_lookup_sev_snp_policy_base64" {
+  description = "Map of sev_snp_policy_base64 values across all attestation_provider_lookup, keyed the same as var.attestation_provider_lookup"
+  value       = { for k, v in data.azurerm_attestation_provider.attestation_provider_lookup : k => v.sev_snp_policy_base64 if v.sev_snp_policy_base64 != null && length(v.sev_snp_policy_base64) > 0 }
+}
+output "attestation_provider_lookup_sgx_enclave_policy_base64" {
+  description = "Map of sgx_enclave_policy_base64 values across all attestation_provider_lookup, keyed the same as var.attestation_provider_lookup"
+  value       = { for k, v in data.azurerm_attestation_provider.attestation_provider_lookup : k => v.sgx_enclave_policy_base64 if v.sgx_enclave_policy_base64 != null && length(v.sgx_enclave_policy_base64) > 0 }
+}
 output "attestation_provider_lookup_tags" {
   description = "Map of tags values across all attestation_provider_lookup, keyed the same as var.attestation_provider_lookup"
   value       = { for k, v in data.azurerm_attestation_provider.attestation_provider_lookup : k => v.tags if v.tags != null && length(v.tags) > 0 }
+}
+output "attestation_provider_lookup_tpm_policy_base64" {
+  description = "Map of tpm_policy_base64 values across all attestation_provider_lookup, keyed the same as var.attestation_provider_lookup"
+  value       = { for k, v in data.azurerm_attestation_provider.attestation_provider_lookup : k => v.tpm_policy_base64 if v.tpm_policy_base64 != null && length(v.tpm_policy_base64) > 0 }
 }
 output "attestation_provider_lookup_trust_model" {
   description = "Map of trust_model values across all attestation_provider_lookup, keyed the same as var.attestation_provider_lookup"
